@@ -234,7 +234,7 @@ select{cursor:pointer;}
               <select id="providerLocation">
                 <option value="">Select provider location...</option>
                 <option value="Thrive office">Thrive Office</option>
-                <option value="home office">Home Office</option>
+                <option value="PRS's home">Home</option>
                 <option value="other agency location">Other Agency Location</option>
               </select>
             </div>
@@ -2218,6 +2218,11 @@ function runQAChecks(descText, assessText, planText) {
       check('Selected client location ("Peer\'s Home") is consistent with note content', !teleFoundConflict);
     } else if (clientLoc) {
       var teleHomeIndicators = ["peer's home", 'peer\u2019s home', "at the peer's home", "member's home", 'at home'];
+      // When the PRS worked from home, "at home" in the note describes the PRS, not the Peer,
+      // so drop that ambiguous phrase to avoid a false QA failure.
+      if (document.getElementById('providerLocation').value === "PRS's home") {
+        teleHomeIndicators = teleHomeIndicators.filter(function(t){ return t !== 'at home'; });
+      }
       var teleFoundHomeClaim = teleHomeIndicators.find(function(t){ return fullNoteText.indexOf(t) > -1; });
       check('Note does not describe the Peer as being at home when a different client location was selected', !teleFoundHomeClaim);
     }
