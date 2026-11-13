@@ -975,6 +975,18 @@ select{cursor:pointer;}
 </div>
 
 <script>
+// ── Browser storage clean-up (11/12/26 calibration) ──
+// Older versions saved the full text of the last note in this browser. Remove it, and keep only
+// a one-way fingerprint for the "same note as last time" check.
+try { localStorage.removeItem('thrive_dap_last_note'); } catch(e) {}
+function thriveNoteFingerprint(str){
+  // cyrb53: a fast one-way hash. The note can't be recovered from it.
+  var h1 = 0xdeadbeef, h2 = 0x41c6ce57; str = String(str||'');
+  for (var i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
 
 // ── ANALYTICS LOGGING (Supabase) ──
 const SUPABASE_URL = 'https://fussjixekyhwuromauff.supabase.co';
@@ -2363,10 +2375,13 @@ function runQAChecks(descText, assessText, planText) {
   // different devices, staff, or days; use it as one signal among several, not a guarantee).
   var storageKey = 'thrive_dap_last_note';
   var prevNote = '';
-  try { prevNote = localStorage.getItem(storageKey) || ''; } catch(e) {}
-  var isDuplicate = prevNote && prevNote === fullNoteText;
+  // 11/13/26: only a one-way fingerprint of the note is kept on this device, never the note
+  // text itself (it can contain client details). Same duplicate check, nothing readable left behind.
+  var noteFp = thriveNoteFingerprint(fullNoteText);
+  try { prevNote = localStorage.getItem(storageKey + '_fp') || ''; } catch(e) {}
+  var isDuplicate = prevNote && prevNote === noteFp;
   check('Description, Assessment, and Plan are not copy/pasted from a previous session on this device', !isDuplicate);
-  try { localStorage.setItem(storageKey, fullNoteText); } catch(e) {}
+  try { localStorage.setItem(storageKey + '_fp', noteFp); } catch(e) {}
 
   var nextApptVal = document.getElementById('nextApptDate').value;
   check('Plan includes anticipated focus or next appointment', !!nextApptVal || (planText && planText.trim().length > 20));
