@@ -23,6 +23,19 @@ function getClientIp(req) {
   return (req.socket && req.socket.remoteAddress) || 'unknown';
 }
 
+// 11/13/26 (calibration): the AI proxy only answers requests made from this site's own pages.
+// Browsers always send an Origin header on a cross-site POST, so another website (or a page
+// someone saved to their computer) can no longer use Thrive's Anthropic key through this
+// endpoint. This is not a substitute for sign-in -- a script outside a browser can still fake
+// the header -- but it closes the easy path until staff logins are in place.
+function sameSiteRequest(req) {
+  const host = req.headers.host;
+  const src = req.headers.origin || req.headers.referer;
+  if (!host || !src) return false;
+  try { return new URL(src).host === host; } catch (e) { return false; }
+}
+const MAX_BODY_BYTES = 400 * 1024; // a full note plus its prompt is well under this
+
 function isRateLimited(ip) {
   const now = Date.now();
   let hits = rateLimitHits.get(ip) || [];
@@ -55,14 +68,29 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(429, {'Content-Type':'application/json', 'Retry-After': String(RATE_LIMIT_WINDOW_MS / 1000)});
       return res.end(JSON.stringify({error:'Too many requests to the AI proxy from this connection -- please wait a moment and try again.'}));
     }
+    if (!sameSiteRequest(req)) {
+      res.writeHead(403, {'Content-Type':'application/json'});
+      return res.end(JSON.stringify({error:'This service only answers requests from the Thrive Clinical Tools pages.'}));
+    }
     const apiKey = process.env.ANTHROPIC_API_KEY;
     if (!apiKey) {
       res.writeHead(500, {'Content-Type':'application/json'});
       return res.end(JSON.stringify({error:'API key not configured on server.'}));
     }
     let body = '';
-    req.on('data', chunk => body += chunk);
+    let tooBig = false;
+    req.on('data', chunk => {
+      if (tooBig) return;
+      body += chunk;
+      if (body.length > MAX_BODY_BYTES) {
+        tooBig = true;
+        res.writeHead(413, {'Content-Type':'application/json'});
+        res.end(JSON.stringify({error:'Request too large.'}));
+        req.destroy();
+      }
+    });
     req.on('end', async () => {
+      if (tooBig) return;
       try {
         const parsed = JSON.parse(body);
         // Wrap the system prompt as a cacheable content block. Our system
@@ -114,7 +142,14 @@ const server = http.createServer(async (req, res) => {
   }
   const ext = path.extname(filePath);
   if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-    res.writeHead(200, {'Content-Type': MIME[ext]||'text/plain'});
+    // Basic hardening headers (11/13/26): no MIME sniffing, no framing by other sites, and
+    // don't leak full page URLs to other sites.
+    res.writeHead(200, {
+      'Content-Type': MIME[ext]||'text/plain',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'SAMEORIGIN',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+    });
     fs.createReadStream(filePath).pipe(res);
   } else {
     res.writeHead(404);
