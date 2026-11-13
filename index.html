@@ -44,6 +44,7 @@ body{
 .header .org{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--thrive-blue);margin-bottom:12px;}
 .header h1{font-family:'Fraunces',serif;font-weight:500;font-size:32px;color:var(--ink);letter-spacing:-0.01em;margin-bottom:10px;}
 .header p{font-size:14.5px;color:var(--muted);}
+@media(max-width:600px){body{justify-content:flex-start;padding:28px 16px}.header{margin-bottom:28px}.tool-card{min-width:0;padding:24px 22px}}
 .tools{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;max-width:1180px;width:100%;}
 .tool-card{
   background:var(--paper);border-radius:4px;padding:32px 30px;flex:1;min-width:280px;max-width:360px;
@@ -87,6 +88,6 @@ body{
     </a>
   </div>
 
-  <div class="footer">Internal use only &middot; Thrive Peer Support Services &middot; Do not enter client names or PHI</div>
+  <div class="footer"><a href="https://thrive-hub.onrender.com/" style="color:var(--thrive-blue);text-decoration:none;font-weight:600">← Thrive Services Hub</a><br><br>Internal use only &middot; Thrive Peer Support Services &middot; Do not enter client names or PHI</div>
 </body>
 </html>
