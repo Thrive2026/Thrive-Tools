@@ -18,8 +18,8 @@
 
 ## Still live elsewhere (don't delete)
 
-- **`/sli-scoring.js` at the repo root stays.** The Psychotherapy Note still loads it for its optional "Include an SLI 2.0 re-score" section. If that section gets retired too, the root copy can move here.
-- **Supabase tables are untouched:** `sli_assessments`, `treatment_plans`, `treatment_plan_reviews`. Whatever was saved there before is still there. The Psychotherapy Note's re-score still writes to `sli_assessments`.
+- **`/sli-scoring.js` at the repo root was deleted 12/8/26.** The Psychotherapy Note's retired SLI 2.0 re-score code was removed, so nothing live loads it anymore. The copy in this folder is the reference.
+- **Supabase tables are untouched:** `sli_assessments`, `treatment_plans`, `treatment_plan_reviews`. Whatever was saved there before is still there. Nothing writes to `sli_assessments` anymore.
 
 ## Reference value worth keeping
 
@@ -32,4 +32,4 @@ The 5 Level-4 ASAM labels added 9/23/26 are approximations taken from ASAM train
 
 ## To restore
 
-Move the two `.html` files back to the repo root, point them at the root `sli-scoring.js`, and add their cards back to `index.html`. The archive block in `server.js` only covers `/archive/`, so nothing else needs to change.
+Move the two `.html` files and `sli-scoring.js` back to the repo root, and add their cards back to `index.html`. The archive block in `server.js` only covers `/archive/`, so nothing else needs to change.
