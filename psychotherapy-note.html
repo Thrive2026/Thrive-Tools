@@ -883,8 +883,8 @@ async function thriveAI(payload) {
       body: payloadText
     });
   } catch (e) { res = null; }
-  if (!res) throw new Error('Could not reach the note AI. Check your connection and try again.');
-  if (res.status === 404) {
+  // Until note-ai is deployed, Supabase answers 404 (or the browser blocks the call), so use the Render route.
+  if (!res || res.status === 404) {
     res = await fetch('/functions/claude', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
