@@ -829,6 +829,73 @@ function parseNoteSections(fullText) {
   return { descText: descText, assessText: assessText, planText: planText };
 }
 
+// ── AI PRIVACY GUARD (12/8/26) ──
+// Every request to the AI goes through thriveAI() instead of fetch(). Before sending, it swaps
+// each date and each typed place name for a placeholder ([[DATE_1]], [[PLACE_1]]). The AI writes
+// the note around the placeholders, and the real values are put back here in the browser, so
+// dates and places never leave Thrive's systems. (HIPAA Safe Harbor treats dates tied to a
+// person and places smaller than a state as identifiers.) The client number is never sent at all.
+var AI_PLACE_FIELD_IDS = []; // this tool has no typed place fields; dates are still protected
+var AI_DATE_RE = new RegExp(
+  '\\b\\d{4}-\\d{2}-\\d{2}\\b'
+  + '|\\b\\d{1,2}\\/\\d{1,2}(?:\\/\\d{2,4})?\\b'
+  + '|\\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s+\\d{4})?\\b',
+  'gi');
+var AI_PLACEHOLDER_RULE = '\n\nPLACEHOLDERS: Some details in the input appear as placeholders in double square brackets, '
+  + 'such as [[DATE_1]] or [[PLACE_1]]. Each one stands for a real date or place that is filled in after you write the note. '
+  + 'Wherever that detail belongs in the note, copy the placeholder exactly as written, brackets included. '
+  + 'Never replace a placeholder with an invented value, never reformat it, and never mention that placeholders were used.';
+
+async function thriveAI(payload) {
+  var map = {}, rev = {}, n = { DATE: 0, PLACE: 0 };
+  function tok(kind, val) {
+    if (rev[val]) return rev[val];
+    var key = '[[' + kind + '_' + (++n[kind]) + ']]';
+    map[key] = val; rev[val] = key;
+    return key;
+  }
+  var places = AI_PLACE_FIELD_IDS.map(function (id) { var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; })
+    .filter(function (v) { return v.length >= 3; })
+    .sort(function (a, b) { return b.length - a.length; });
+  function protect(s) {
+    if (typeof s !== 'string') return s;
+    places.forEach(function (p) { if (s.indexOf(p) > -1) s = s.split(p).join(tok('PLACE', p)); });
+    return s.replace(AI_DATE_RE, function (m) { return tok('DATE', m); });
+  }
+  function restore(s) {
+    if (typeof s !== 'string') return s;
+    return s.replace(/\[\[\s*(DATE|PLACE)_(\d+)\s*\]\]|\[(DATE|PLACE)_(\d+)\]/g, function (m, k1, n1, k2, n2) {
+      var key = '[[' + (k1 || k2) + '_' + (n1 || n2) + ']]';
+      return map[key] !== undefined ? map[key] : m;
+    });
+  }
+  var body = JSON.parse(JSON.stringify(payload));
+  (body.messages || []).forEach(function (m) { m.content = protect(m.content); });
+  if (Object.keys(map).length) body.system = (body.system || '') + AI_PLACEHOLDER_RULE;
+  // 12/8/26: the AI now runs on Claude through Amazon Bedrock (AWS BAA), via the Supabase function "note-ai".
+  // Until that function is deployed, Supabase answers 404 and the old Render route is used, so nothing breaks.
+  var payloadText = JSON.stringify(body);
+  var res;
+  try {
+    res = await fetch(SUPABASE_URL + '/functions/v1/note-ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY },
+      body: payloadText
+    });
+  } catch (e) { res = null; }
+  if (!res) throw new Error('Could not reach the note AI. Check your connection and try again.');
+  if (res.status === 404) {
+    res = await fetch('/functions/claude', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: payloadText
+    });
+  }
+  var data = await res.json().catch(function () { return {}; });
+  if (data && Array.isArray(data.content)) data.content.forEach(function (c) { if (c && typeof c.text === 'string') c.text = restore(c.text); });
+  return { ok: res.ok, status: res.status, json: async function () { return data; } };
+}
+
 // ── CPT TIME RANGES (AMA/CMS time-based coding convention, used for QA only — never surfaced in note text) ──
 var CPT_TIME_RANGES = {
   '90832': {min: 16, max: 37, label: '16-37 minutes'},
@@ -969,6 +1036,8 @@ function updateCharCounter(textareaId, counterId, min) {
   }
 }
 
+function psyFormatDate(iso) { var p = String(iso||'').split('-'); return p.length === 3 ? (parseInt(p[1],10) + '/' + parseInt(p[2],10) + '/' + p[0]) : iso; }
+
 function daysBetween(d1, d2) {
   if (!d1 || !d2) return null;
   var a = new Date(d1 + 'T00:00:00');
@@ -1006,7 +1075,13 @@ function scanForPHI() {
     {name: 'Phone Number', regex: /\b(\+1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g},
     {name: 'Email Address', regex: /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g},
     {name: 'Date of Birth pattern', regex: /\b(DOB|date of birth|born on|dob:)\s*[:\-]?\s*\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}\b/gi},
-    {name: 'Street Address', regex: /\b\d+\s+[a-zA-Z]+\s+(street|st|avenue|ave|road|rd|drive|dr|lane|ln|boulevard|blvd|way|court|ct|place|pl)\b/gi}
+    {name: 'Street Address', regex: /\b\d+\s+[a-zA-Z]+\s+(street|st|avenue|ave|road|rd|drive|dr|lane|ln|boulevard|blvd|way|court|ct|place|pl)\b/gi},
+    // 12/8/26: more identifiers HIPAA lists (names of the person or family, smaller-than-state places, ZIP codes)
+    {name: 'Name with a family or title word', regex: /\b(?:[Mm]y|[Hh]is|[Hh]er|[Tt]heir|[Pp]eer's|[Cc]lient's)\s+(?:son|daughter|child|kid|wife|husband|mom|mother|dad|father|brother|sister|boyfriend|girlfriend|partner|fianc[eé]e?|aunt|uncle|cousin|niece|nephew|grandma|grandmother|grandpa|grandfather|friend|roommate|neighbor|landlord|boss|caseworker|case manager|probation officer|PO)\s*,?\s+[A-Z][a-z]{2,}/g},
+    {name: 'Name with a title (Mr., Mrs., Dr.)', regex: /\b(?:Mr|Mrs|Ms|Miss|Dr)\.?\s+[A-Z][a-z]{2,}/g},
+    {name: 'Someone named', regex: /\b(?:named|called|name is|goes by)\s+(?!(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|Today|Tomorrow|Yesterday|Back|The|This|Thrive|Him|Her|Them)\b)[A-Z][a-z]{2,}/g},
+    {name: 'ZIP code', regex: /\b4[3-5]\d{3}(?:-\d{4})?\b/g},
+    {name: 'City or town name', regex: /\b(?:Cleveland(?! Clinic)|Lakewood|Parma|Euclid|Garfield Heights|Maple Heights|Shaker Heights|Cleveland Heights|East Cleveland|Westlake|Strongsville|Brook Park|Brooklyn|Bedford|Solon|North Olmsted|Berea|Lyndhurst|Mayfield|South Euclid|Richmond Heights|Warrensville|Middleburg Heights|Fairview Park|Rocky River|Bay Village|Seven Hills|Broadview Heights|Brecksville|Olmsted Falls|Highland Heights|Beachwood|University Heights|Chagrin Falls|Akron|Lorain|Elyria|Painesville|Ashtabula|Medina|Sandusky|Youngstown|Canton)\b/g}
   ];
   PHI_SCAN_FIELDS.forEach(function(field) {
     var el = document.getElementById(field.id);
@@ -1076,11 +1151,7 @@ async function runRiskScan(narrativeText) {
   var fallback = { flags: [], requires_immediate_attention: false };
   if (!narrativeText || !narrativeText.trim()) return fallback;
   try {
-    var response = await fetch('/functions/claude', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ system: RISK_SCAN_SYSTEM_PROMPT, messages: [{role: 'user', content: 'Classify this note text:\n\n' + narrativeText}] })
-    });
+    var response = await thriveAI({ system: RISK_SCAN_SYSTEM_PROMPT, messages: [{role: 'user', content: 'Classify this note text:\n\n' + narrativeText}] });
     if (!response.ok) { console.warn('[Risk scan] API returned non-OK status, skipping (fails open).'); return fallback; }
     var data = await response.json();
     var rawText = (data.content && data.content[0] && data.content[0].text) ? data.content[0].text.trim() : '';
@@ -1550,7 +1621,7 @@ async function runGenerateNote() {
     + medChangeSection
     + supervisionSection
     + concernSection + '\n\n'
-    + 'NEXT APPOINTMENT DATE: ' + (nextApptDate || 'Not specified') + '\n'
+    + 'NEXT APPOINTMENT DATE: ' + (nextApptDate ? psyFormatDate(nextApptDate) : 'Not specified') + '\n'
     + 'PLAN / NEXT STEPS:\n' + planNextSteps + '\n\n'
     + 'Format the output with three clearly labeled sections, in normal sentence case (not all capital letters): Description, Assessment, Plan. Output the three sections only - no preamble or closing remarks. Do not include the Mental Status Exam in your output; it is documented separately.';
 
@@ -1575,11 +1646,7 @@ async function runGenerateNote() {
     + 'OUTPUT FORMAT: Return only Description, Assessment, Plan sections with their headers in normal sentence case (not all capital letters). No preamble. No closing remarks. No commentary.';
 
   try {
-    var response = await fetch('/functions/claude', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({system: systemPrompt, messages: [{role: 'user', content: userContent}]})
-    });
+    var response = await thriveAI({system: systemPrompt, messages: [{role: 'user', content: userContent}]});
     var data = await response.json();
     if (!response.ok) throw new Error(data.error || 'API error');
 
