@@ -4,12 +4,15 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>DAP Progress Note — Thrive Peer Recovery Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;color:#1a1a2e;min-height:100vh;}
-.header{background:#fff;border-bottom:4px solid #4B5EA6;padding:16px 32px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:#f7f3ec;color:#1a2861;min-height:100vh;}
+.header{background:#fff;border-bottom:4px solid #3c50a0;padding:16px 32px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
 .header img{height:56px;width:auto;}
-.header-text h1{font-size:18px;font-weight:700;color:#4B5EA6;}
+.header-text h1{font-size:18px;font-weight:700;color:#3c50a0;}
 .header-text p{font-size:12px;color:#888;margin-top:2px;}
 .phi-banner{background:#FFF3CD;border-left:5px solid #F5C518;padding:14px 32px;display:flex;align-items:center;gap:12px;}
 .phi-banner .phi-icon{font-size:20px;flex-shrink:0;}
@@ -17,39 +20,39 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;color:#1a1a2e;mi
 .phi-banner strong{color:#3a2800;}
 .main{max-width:860px;margin:32px auto;padding:0 20px 60px;}
 .section-card{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.07);margin-bottom:20px;overflow:hidden;}
-.section-header{background:#4B5EA6;padding:14px 24px;display:flex;align-items:center;gap:10px;}
-.section-header .step{background:#fff;color:#4B5EA6;font-size:11px;font-weight:700;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section-header{background:#3c50a0;padding:14px 24px;display:flex;align-items:center;gap:10px;}
+.section-header .step{background:#fff;color:#3c50a0;font-size:11px;font-weight:700;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .section-header h2{font-size:15px;font-weight:700;color:#fff;letter-spacing:0.3px;}
 .section-body{padding:24px;}
 .field{margin-bottom:20px;}
 .field:last-child{margin-bottom:0;}
-label.field-label{display:block;font-size:13px;font-weight:600;color:#2d2d4e;margin-bottom:6px;}
+label.field-label{display:block;font-size:13px;font-weight:600;color:#1a2861;margin-bottom:6px;}
 .field-hint{font-size:11px;color:#888;margin-bottom:6px;line-height:1.4;}
-select,textarea,input[type=text],input[type=date]{width:100%;border:1.5px solid #dde0f0;border-radius:8px;padding:10px 14px;font-size:14px;color:#1a1a2e;font-family:inherit;background:#fafbff;transition:border-color 0.2s;}
-select:focus,textarea:focus,input[type=text]:focus,input[type=date]:focus{outline:none;border-color:#4B5EA6;background:#fff;}
+select,textarea,input[type=text],input[type=date]{width:100%;border:1.5px solid #e2dccf;border-radius:8px;padding:10px 14px;font-size:14px;color:#1a2861;font-family:inherit;background:#fffdf9;transition:border-color 0.2s;}
+select:focus,textarea:focus,input[type=text]:focus,input[type=date]:focus{outline:none;border-color:#3c50a0;background:#fff;}
 textarea{resize:vertical;min-height:90px;line-height:1.5;}
 select{cursor:pointer;}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
-.chip{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid #dde0f0;background:#f4f5f7;color:#555;user-select:none;transition:all 0.15s;}
-.chip:hover{border-color:#4B5EA6;color:#4B5EA6;}
-.chip.selected{background:#4B5EA6;border-color:#4B5EA6;color:#fff;}
+.chip{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid #e2dccf;background:#f7f3ec;color:#555;user-select:none;transition:all 0.15s;}
+.chip:hover{border-color:#3c50a0;color:#3c50a0;}
+.chip.selected{background:#3c50a0;border-color:#3c50a0;color:#fff;}
 .toggle-row{display:flex;align-items:center;gap:16px;padding:14px 0;}
-.toggle-label{font-size:14px;font-weight:600;color:#2d2d4e;}
-.toggle-options{display:flex;border:1.5px solid #dde0f0;border-radius:8px;overflow:hidden;}
-.toggle-btn{padding:8px 24px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:#f4f5f7;color:#666;transition:all 0.15s;}
+.toggle-label{font-size:14px;font-weight:600;color:#1a2861;}
+.toggle-options{display:flex;border:1.5px solid #e2dccf;border-radius:8px;overflow:hidden;}
+.toggle-btn{padding:8px 24px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:#f7f3ec;color:#666;transition:all 0.15s;}
 .toggle-btn.active-yes{background:#E8F5EC;color:#1A7A3A;}
 .toggle-btn.active-no{background:#FDECEA;color:#8B1A1A;}
 .conditional-block{background:#fdf8ff;border:1.5px solid #e0d6f5;border-radius:8px;padding:18px;margin-top:12px;display:none;}
 .conditional-block.visible{display:block;}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 @media(max-width:600px){.two-col{grid-template-columns:1fr;}}
-.attestation-card{background:#EEF1FB;border:2px solid #4B5EA6;border-radius:12px;padding:20px 24px;margin-bottom:20px;}
-.attestation-card h3{font-size:14px;font-weight:700;color:#4B5EA6;margin-bottom:12px;}
+.attestation-card{background:#e8ebf6;border:2px solid #3c50a0;border-radius:12px;padding:20px 24px;margin-bottom:20px;}
+.attestation-card h3{font-size:14px;font-weight:700;color:#3c50a0;margin-bottom:12px;}
 .attestation-row{display:flex;align-items:flex-start;gap:12px;}
-.attestation-row input[type=checkbox]{width:18px;height:18px;margin-top:2px;cursor:pointer;accent-color:#4B5EA6;flex-shrink:0;}
-.attestation-row label{font-size:13px;color:#2d2d4e;line-height:1.5;cursor:pointer;}
-.generate-btn{width:100%;padding:16px;background:#4B5EA6;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;transition:background 0.2s;letter-spacing:0.3px;}
-.generate-btn:hover:not(:disabled){background:#3a4d8f;}
+.attestation-row input[type=checkbox]{width:18px;height:18px;margin-top:2px;cursor:pointer;accent-color:#3c50a0;flex-shrink:0;}
+.attestation-row label{font-size:13px;color:#1a2861;line-height:1.5;cursor:pointer;}
+.generate-btn{width:100%;padding:16px;background:#3c50a0;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;transition:background 0.2s;letter-spacing:0.3px;}
+.generate-btn:hover:not(:disabled){background:#283c8c;}
 .generate-btn:disabled{background:#b0b8d8;cursor:not-allowed;}
 .output-section{display:none;margin-top:24px;}
 .output-section.visible{display:block;}
@@ -72,20 +75,36 @@ select{cursor:pointer;}
 .output-header-plan .copy-btn{color:#7A5200;}
 .output-header-remarks .copy-btn{color:#7A5200;}
 .copy-btn:hover{opacity:0.7;}
-.loading{display:none;text-align:center;padding:40px;color:#4B5EA6;}
+.loading{display:none;text-align:center;padding:40px;color:#3c50a0;}
 .loading.visible{display:block;}
-.spinner{width:40px;height:40px;border:4px solid #dde0f0;border-top-color:#4B5EA6;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 16px;}
+.spinner{width:40px;height:40px;border:4px solid #e2dccf;border-top-color:#3c50a0;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 16px;}
 @keyframes spin{to{transform:rotate(360deg);}}
 .error-msg{background:#FDECEA;border:1.5px solid #f5c6c6;border-radius:8px;padding:14px;color:#8B1A1A;font-size:13px;display:none;margin-top:12px;}
 .error-msg.visible{display:block;}
-.copy-all-btn{width:100%;padding:12px;background:#fff;color:#4B5EA6;border:2px solid #4B5EA6;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;margin-bottom:8px;}
-.copy-all-btn:hover{background:#4B5EA6;color:#fff;}
-.reset-btn{width:100%;padding:10px;background:transparent;color:#888;border:1.5px solid #dde0f0;border-radius:10px;font-size:13px;cursor:pointer;transition:all 0.2s;}
-.reset-btn:hover{border-color:#4B5EA6;color:#4B5EA6;}
+.copy-all-btn{width:100%;padding:12px;background:#fff;color:#3c50a0;border:2px solid #3c50a0;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;margin-bottom:8px;}
+.copy-all-btn:hover{background:#3c50a0;color:#fff;}
+.reset-btn{width:100%;padding:10px;background:transparent;color:#888;border:1.5px solid #e2dccf;border-radius:10px;font-size:13px;cursor:pointer;transition:all 0.2s;}
+.reset-btn:hover{border-color:#3c50a0;color:#3c50a0;}
 .required-star{color:#E8417A;margin-left:2px;}
 .char-counter{font-size:11px;color:#aaa;margin-top:5px;text-align:right;transition:color 0.15s;}
 .char-counter.ok{color:#1A7A3A;}
 .char-counter.short{color:#B08000;}
+
+/* ── 12/8/26: Thrive frame (top bar, fonts, colors). Form layout unchanged. ── */
+.header{background:linear-gradient(95deg,#283c8c 0%,#3c50a0 100%);border-bottom:4px solid #fccc1a;padding:12px 28px;box-shadow:0 2px 10px rgba(26,40,97,.18);}
+.header img{height:44px;background:#fff;border-radius:6px;padding:3px;}
+.header-text h1{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:21px;color:#fff;letter-spacing:-.01em;}
+.header-text p{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.03em;color:#cdd4f0;}
+.header .hub-back{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:500;color:#cdd4f0;text-decoration:none;letter-spacing:.04em;margin-bottom:3px;}
+.header .hub-back:hover{color:#fff;}
+.section-header{background:linear-gradient(95deg,#283c8c 0%,#3c50a0 100%);}
+.section-header h2{font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.section-card,.output-card{border-radius:6px;border:1px solid #e6dfd2;box-shadow:0 1px 0 rgba(40,60,140,.04),0 8px 28px -14px rgba(40,60,140,.22);}
+.chip.selected{background:#3c50a0;border-color:#3c50a0;}
+.generate-btn:hover{background:#283c8c;}
+input[type=email]{width:100%;border:1.5px solid #e2dccf;border-radius:8px;padding:10px 14px;font-size:14px;color:#1a2861;font-family:inherit;background:#fffdf9;}
+input[type=email]:focus{outline:none;border-color:#3c50a0;background:#fff;}
+@media (max-width:640px){.header{padding:10px 16px;gap:12px}.header img{height:36px}.header-text h1{font-size:18px}}
 </style>
 </head>
 <body>
@@ -93,7 +112,7 @@ select{cursor:pointer;}
 <div class="header">
   <img src="/thrive-icon.png" alt="Thrive Peer Recovery Services"/>
   <div class="header-text">
-    <a href="index.html" style="display:block;font-family:'Segoe UI',sans-serif;font-size:10.5px;font-weight:600;color:#4B5EA6;text-decoration:none;letter-spacing:.03em;text-transform:uppercase;margin-bottom:4px;" title="Back to Thrive Clinical Tools">← Hub Home</a>
+    <a class="hub-back" href="index.html" title="Back to Thrive Clinical Tools">&larr; Thrive Clinical Tools</a>
     <h1>DAP Progress Note Generator</h1>
     <p>Community Recovery Support &nbsp;&middot;&nbsp; AI-Assisted Documentation for Peer Recovery Supporters</p>
   </div>
@@ -219,11 +238,11 @@ select{cursor:pointer;}
             <label class="field-label">Telehealth Modality <span class="required-star">*</span></label>
             <div class="field-hint">Required for Medicaid billing.</div>
             <div style="display:flex;gap:12px;margin-top:4px;">
-              <label id="modalityPhoneLabel" style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#2d2d4e;cursor:pointer;padding:10px 18px;border:1.5px solid #dde0f0;border-radius:8px;background:#fafbff;flex:1;justify-content:center;">
-                <input type="radio" name="telehealthModality" value="telephone (audio only)" id="modalityPhone" onchange="handleModalityChange()" style="accent-color:#4B5EA6;width:15px;height:15px;"> &#128222; Phone (Audio Only)
+              <label id="modalityPhoneLabel" style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#1a2861;cursor:pointer;padding:10px 18px;border:1.5px solid #e2dccf;border-radius:8px;background:#fffdf9;flex:1;justify-content:center;">
+                <input type="radio" name="telehealthModality" value="telephone (audio only)" id="modalityPhone" onchange="handleModalityChange()" style="accent-color:#3c50a0;width:15px;height:15px;"> &#128222; Phone (Audio Only)
               </label>
-              <label id="modalityVideoLabel" style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#2d2d4e;cursor:pointer;padding:10px 18px;border:1.5px solid #dde0f0;border-radius:8px;background:#fafbff;flex:1;justify-content:center;">
-                <input type="radio" name="telehealthModality" value="video (audio and visual)" id="modalityVideo" onchange="handleModalityChange()" style="accent-color:#4B5EA6;width:15px;height:15px;"> &#127909; Video (Audio &amp; Visual)
+              <label id="modalityVideoLabel" style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#1a2861;cursor:pointer;padding:10px 18px;border:1.5px solid #e2dccf;border-radius:8px;background:#fffdf9;flex:1;justify-content:center;">
+                <input type="radio" name="telehealthModality" value="video (audio and visual)" id="modalityVideo" onchange="handleModalityChange()" style="accent-color:#3c50a0;width:15px;height:15px;"> &#127909; Video (Audio &amp; Visual)
               </label>
             </div>
           </div>
@@ -266,7 +285,7 @@ select{cursor:pointer;}
   <div class="section-card" id="linkageDetailsCard" style="display:none;">
     <div class="section-header"><div class="step">L</div><h2 id="linkageCardTitle">Linkage Note Details</h2></div>
     <div class="section-body">
-      <div class="field-hint" id="linkageFollowupHint" style="display:none;margin-bottom:14px;background:#EEF1FB;border:1.5px solid #4B5EA6;border-radius:8px;padding:10px 14px;">This documents the outcome of a linkage process already conducted separately &mdash; not a new live conversation. Session Type no longer applies.</div>
+      <div class="field-hint" id="linkageFollowupHint" style="display:none;margin-bottom:14px;background:#e8ebf6;border:1.5px solid #3c50a0;border-radius:8px;padding:10px 14px;">This documents the outcome of a linkage process already conducted separately &mdash; not a new live conversation. Session Type no longer applies.</div>
 
       <div id="u1Block" style="display:none;">
         <div class="field-hint" style="margin-bottom:12px;">U1 is documented on the U1 Jotform, not through this tool. You may still generate a brief narrative below if needed.</div>
@@ -328,7 +347,7 @@ select{cursor:pointer;}
         </div>
 
         <div id="u4NoAnswerFields" style="display:none;">
-          <div class="field-hint" style="margin-bottom:12px;background:#EEF1FB;border:1.5px solid #4B5EA6;border-radius:8px;padding:10px 14px;">Document each attempt made. 1&ndash;3 attempts are all valid &mdash; use whatever actually happened.</div>
+          <div class="field-hint" style="margin-bottom:12px;background:#e8ebf6;border:1.5px solid #3c50a0;border-radius:8px;padding:10px 14px;">Document each attempt made. 1&ndash;3 attempts are all valid &mdash; use whatever actually happened.</div>
           <div class="field">
             <label class="field-label">Number of Unsuccessful Outreach Attempts <span class="required-star">*</span></label>
             <select id="u4Count" onchange="renderU4Dates()">
@@ -346,7 +365,7 @@ select{cursor:pointer;}
         </div>
 
         <div id="u4DeclinedFields" style="display:none;">
-          <div class="field-hint" style="margin-bottom:12px;background:#EEF1FB;border:1.5px solid #4B5EA6;border-radius:8px;padding:10px 14px;">One documented decline closes this out &mdash; no further attempts are needed regardless of how many attempts came before it.</div>
+          <div class="field-hint" style="margin-bottom:12px;background:#e8ebf6;border:1.5px solid #3c50a0;border-radius:8px;padding:10px 14px;">One documented decline closes this out &mdash; no further attempts are needed regardless of how many attempts came before it.</div>
           <div class="field">
             <label class="field-label">Date Member Declined <span class="required-star">*</span></label>
             <input type="date" id="u4DeclinedDate"/>
@@ -358,7 +377,7 @@ select{cursor:pointer;}
         </div>
 
         <div id="u4NoContactFields" style="display:none;">
-          <div class="field-hint" style="margin-bottom:12px;background:#EEF1FB;border:1.5px solid #4B5EA6;border-radius:8px;padding:10px 14px;">Use this when there is no working number or contact method to attempt at all &mdash; 3 attempts aren't possible against contact information that doesn't work.</div>
+          <div class="field-hint" style="margin-bottom:12px;background:#e8ebf6;border:1.5px solid #3c50a0;border-radius:8px;padding:10px 14px;">Use this when there is no working number or contact method to attempt at all &mdash; 3 attempts aren't possible against contact information that doesn't work.</div>
           <div class="field">
             <label class="field-label">Date This Was Identified <span class="required-star">*</span></label>
             <input type="date" id="u4NoContactDate"/>
@@ -378,7 +397,7 @@ select{cursor:pointer;}
           </div>
         </div>
         <div id="u4FinalFields" style="display:none;">
-          <div class="field-hint" style="margin-bottom:12px;background:#EEF1FB;border:1.5px solid #4B5EA6;border-radius:8px;padding:10px 14px;">Case closure information for the final note.</div>
+          <div class="field-hint" style="margin-bottom:12px;background:#e8ebf6;border:1.5px solid #3c50a0;border-radius:8px;padding:10px 14px;">Case closure information for the final note.</div>
           <div class="two-col" style="flex-wrap:wrap;">
             <div class="field" style="min-width:200px;flex:1;">
               <label class="field-label">Date of Admission <span class="required-star">*</span></label>
@@ -803,9 +822,9 @@ select{cursor:pointer;}
   </div>
   </div>
 
-  <div style="background:#EEF1FB;border:1.5px solid #4B5EA6;border-radius:10px;padding:14px 20px;margin-bottom:16px;display:flex;align-items:center;gap:12px;">
+  <div style="background:#e8ebf6;border:1.5px solid #3c50a0;border-radius:10px;padding:14px 20px;margin-bottom:16px;display:flex;align-items:center;gap:12px;">
     <span style="font-size:20px;flex-shrink:0;">🔒</span>
-    <p style="font-size:13px;color:#2d2d4e;line-height:1.5;margin:0;">A <strong>PHI Pre-Screen</strong> will run automatically when you generate. You will review each field before anything is sent.</p>
+    <p style="font-size:13px;color:#1a2861;line-height:1.5;margin:0;">A <strong>PHI Pre-Screen</strong> will run automatically when you generate. You will review each field before anything is sent.</p>
   </div>
 
   <button class="generate-btn" id="generateBtn" onclick="generateNote()">
@@ -813,10 +832,10 @@ select{cursor:pointer;}
   </button>
 
   <div style="text-align:center;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:24px;">
-    <button onclick="runDemo()" style="background:none;border:none;color:#4B5EA6;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;padding:4px;">
+    <button onclick="runDemo()" style="background:none;border:none;color:#3c50a0;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;padding:4px;">
       &#9654; Run Demo (no API key needed)
     </button>
-    <span style="color:#dde0f0;">|</span>
+    <span style="color:#e2dccf;">|</span>
     <button onclick="openKickback()" style="background:none;border:none;color:#E8417A;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;padding:4px;">
       &#8635; Edit a Returned Note
     </button>
@@ -837,9 +856,9 @@ select{cursor:pointer;}
           <p style="font-size:13px;color:#8B1A1A;line-height:1.5;"><strong>Returned Note Workflow:</strong> Paste the kicked-back note below. The note will populate into the editable output fields. Make your corrections, then re-confirm your review attestation before copying.</p>
         </div>
         <div style="margin-bottom:16px;">
-          <label style="display:block;font-size:13px;font-weight:600;color:#2d2d4e;margin-bottom:6px;">Reason for Return <span style="color:#E8417A;">*</span></label>
+          <label style="display:block;font-size:13px;font-weight:600;color:#1a2861;margin-bottom:6px;">Reason for Return <span style="color:#E8417A;">*</span></label>
           <div style="font-size:11px;color:#888;margin-bottom:6px;">Document why this note was returned. This helps track documentation quality over time.</div>
-          <select id="kickbackReason" style="width:100%;border:1.5px solid #dde0f0;border-radius:8px;padding:10px 14px;font-size:14px;color:#1a1a2e;font-family:inherit;background:#fafbff;">
+          <select id="kickbackReason" style="width:100%;border:1.5px solid #e2dccf;border-radius:8px;padding:10px 14px;font-size:14px;color:#1a2861;font-family:inherit;background:#fffdf9;">
             <option value="">Select reason...</option>
             <option value="Insufficient detail / note too brief">Insufficient detail / note too brief</option>
             <option value="Missing medical necessity documentation">Missing medical necessity documentation</option>
@@ -856,11 +875,11 @@ select{cursor:pointer;}
           </select>
         </div>
         <div style="margin-bottom:16px;">
-          <label style="display:block;font-size:13px;font-weight:600;color:#2d2d4e;margin-bottom:6px;">Paste Returned Note</label>
+          <label style="display:block;font-size:13px;font-weight:600;color:#1a2861;margin-bottom:6px;">Paste Returned Note</label>
           <div style="font-size:11px;color:#888;margin-bottom:6px;">Paste the full returned note below. Use the section dividers to split it into sections.</div>
-          <textarea id="kickbackData" placeholder="Paste Description of Session here..." rows="4" style="width:100%;border:1.5px solid #dde0f0;border-radius:8px;padding:10px 14px;font-size:14px;color:#1a1a2e;font-family:inherit;background:#fafbff;resize:vertical;margin-bottom:8px;"></textarea>
-          <textarea id="kickbackAssessment" placeholder="Paste Assessment of Progress here..." rows="4" style="width:100%;border:1.5px solid #dde0f0;border-radius:8px;padding:10px 14px;font-size:14px;color:#1a1a2e;font-family:inherit;background:#fafbff;resize:vertical;margin-bottom:8px;"></textarea>
-          <textarea id="kickbackPlan" placeholder="Paste Plans for Follow-Up here..." rows="4" style="width:100%;border:1.5px solid #dde0f0;border-radius:8px;padding:10px 14px;font-size:14px;color:#1a1a2e;font-family:inherit;background:#fafbff;resize:vertical;"></textarea>
+          <textarea id="kickbackData" placeholder="Paste Description of Session here..." rows="4" style="width:100%;border:1.5px solid #e2dccf;border-radius:8px;padding:10px 14px;font-size:14px;color:#1a2861;font-family:inherit;background:#fffdf9;resize:vertical;margin-bottom:8px;"></textarea>
+          <textarea id="kickbackAssessment" placeholder="Paste Assessment of Progress here..." rows="4" style="width:100%;border:1.5px solid #e2dccf;border-radius:8px;padding:10px 14px;font-size:14px;color:#1a2861;font-family:inherit;background:#fffdf9;resize:vertical;margin-bottom:8px;"></textarea>
+          <textarea id="kickbackPlan" placeholder="Paste Plans for Follow-Up here..." rows="4" style="width:100%;border:1.5px solid #e2dccf;border-radius:8px;padding:10px 14px;font-size:14px;color:#1a2861;font-family:inherit;background:#fffdf9;resize:vertical;"></textarea>
         </div>
         <button onclick="loadKickback()" style="width:100%;padding:14px;background:#E8417A;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;">
           Load Note for Editing
@@ -869,15 +888,15 @@ select{cursor:pointer;}
     </div>
   </div>
 
-  <div id="demoBanner" style="display:none;margin-top:12px;background:#EEF1FB;border:1.5px solid #4B5EA6;border-radius:8px;padding:12px 16px;text-align:center;">
-    <p style="font-size:12px;color:#4B5EA6;font-weight:600;">&#127909; DEMO MODE &mdash; Sample output only. Not generated by AI. For training and presentations only.</p>
+  <div id="demoBanner" style="display:none;margin-top:12px;background:#e8ebf6;border:1.5px solid #3c50a0;border-radius:8px;padding:12px 16px;text-align:center;">
+    <p style="font-size:12px;color:#3c50a0;font-weight:600;">&#127909; DEMO MODE &mdash; Sample output only. Not generated by AI. For training and presentations only.</p>
   </div>
 
   <div class="error-msg" id="errorMsg"></div>
 
   <div class="loading" id="loadingBlock">
     <div class="spinner"></div>
-    <p style="font-weight:600;color:#4B5EA6;">Generating your progress note...</p>
+    <p style="font-weight:600;color:#3c50a0;">Generating your progress note...</p>
     <p style="font-size:12px;color:#888;margin-top:6px;">This takes about 15&ndash;20 seconds</p>
   </div>
 
@@ -915,8 +934,8 @@ select{cursor:pointer;}
       <div class="output-body" id="remarksOutput" contenteditable="true"></div>
     </div>
 
-    <div id="qaPanel" style="background:#fff;border:2px solid #4B5EA6;border-radius:12px;overflow:hidden;margin-bottom:16px;">
-      <div style="background:#4B5EA6;padding:14px 24px;display:flex;align-items:center;gap:10px;">
+    <div id="qaPanel" style="background:#fff;border:2px solid #3c50a0;border-radius:12px;overflow:hidden;margin-bottom:16px;">
+      <div style="background:#3c50a0;padding:14px 24px;display:flex;align-items:center;gap:10px;">
         <span style="font-size:16px;">&#9989;</span>
         <h2 style="font-size:15px;font-weight:700;color:#fff;">Compliance Quality Check</h2>
       </div>
@@ -924,14 +943,14 @@ select{cursor:pointer;}
         <p style="font-size:12px;color:#666;margin-bottom:14px;line-height:1.5;">Automated check against Community Peer Support Notes compliance standards. Items marked &#9888; need attention before this note can be copied. If you edit the note text above, click Re-Check below.</p>
         <div id="qaResults" style="display:flex;flex-direction:column;gap:6px;"></div>
         <div id="qaSummary" style="margin-top:14px;padding:12px 14px;border-radius:8px;font-size:13px;font-weight:600;"></div>
-        <button onclick="rerunQAChecks()" style="margin-top:12px;width:100%;padding:10px;background:#fff;color:#4B5EA6;border:1.5px solid #4B5EA6;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">&#8635; Re-Check After Edits</button>
+        <button onclick="rerunQAChecks()" style="margin-top:12px;width:100%;padding:10px;background:#fff;color:#3c50a0;border:1.5px solid #3c50a0;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">&#8635; Re-Check After Edits</button>
       </div>
     </div>
 
-    <div style="background:#EEF1FB;border:2px solid #4B5EA6;border-radius:12px;padding:18px 24px;margin-bottom:16px;">
+    <div style="background:#e8ebf6;border:2px solid #3c50a0;border-radius:12px;padding:18px 24px;margin-bottom:16px;">
       <div style="display:flex;align-items:flex-start;gap:12px;">
-        <input type="checkbox" id="reviewAttestation" onchange="toggleCopyButtons()" disabled style="width:18px;height:18px;margin-top:2px;cursor:pointer;accent-color:#4B5EA6;flex-shrink:0;"/>
-        <label for="reviewAttestation" id="reviewAttestationLabel" style="font-size:13px;color:#2d2d4e;line-height:1.6;cursor:pointer;">
+        <input type="checkbox" id="reviewAttestation" onchange="toggleCopyButtons()" disabled style="width:18px;height:18px;margin-top:2px;cursor:pointer;accent-color:#3c50a0;flex-shrink:0;"/>
+        <label for="reviewAttestation" id="reviewAttestationLabel" style="font-size:13px;color:#1a2861;line-height:1.6;cursor:pointer;">
           <strong>I confirm that I have reviewed this AI-generated note, verified that it accurately reflects the session as it occurred, and made any necessary corrections. I understand that as the Peer Recovery Supporter of record, I am responsible for the accuracy and completeness of this documentation regardless of how it was drafted.
         </label>
       </div>
@@ -948,26 +967,26 @@ select{cursor:pointer;}
     <div style="background:#fff;border-radius:14px;max-width:520px;width:100%;padding:28px;box-shadow:0 8px 40px rgba(0,0,0,0.22);max-height:calc(100vh - 40px);overflow-y:auto;">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
         <span style="font-size:22px;">&#128274;</span>
-        <h2 style="font-size:17px;font-weight:700;color:#1a1a2e;">PHI Pre-Screen</h2>
+        <h2 style="font-size:17px;font-weight:700;color:#1a2861;">PHI Pre-Screen</h2>
       </div>
       <p style="font-size:13px;color:#555;line-height:1.5;margin-bottom:18px;">Each free-write field was scanned before sending. Review the results below, then confirm to proceed.</p>
       <div id="phiScreenResults" style="margin-bottom:16px;display:flex;flex-direction:column;gap:7px;"></div>
       <div id="phiFlaggedBlock" style="display:none;background:#FFF3CD;border:1.5px solid #F5C518;border-radius:8px;padding:12px 14px;margin-bottom:14px;">
         <p style="font-size:12px;color:#5a4200;line-height:1.5;margin-bottom:8px;"><strong>Possible PHI detected in one or more fields.</strong> Go back and remove any identifying information, or confirm below that the flagged content is not PHI.</p>
         <div style="display:flex;align-items:flex-start;gap:9px;">
-          <input type="checkbox" id="phiFlagConfirm" onchange="phiScreenUpdate()" style="width:16px;height:16px;margin-top:2px;accent-color:#4B5EA6;flex-shrink:0;cursor:pointer;"/>
-          <label for="phiFlagConfirm" style="font-size:12px;color:#2d2d4e;line-height:1.5;cursor:pointer;">I have reviewed the flagged fields and confirm no PHI is present.</label>
+          <input type="checkbox" id="phiFlagConfirm" onchange="phiScreenUpdate()" style="width:16px;height:16px;margin-top:2px;accent-color:#3c50a0;flex-shrink:0;cursor:pointer;"/>
+          <label for="phiFlagConfirm" style="font-size:12px;color:#1a2861;line-height:1.5;cursor:pointer;">I have reviewed the flagged fields and confirm no PHI is present.</label>
         </div>
       </div>
-      <div style="background:#EEF1FB;border:1.5px solid #4B5EA6;border-radius:8px;padding:12px 14px;margin-bottom:18px;">
+      <div style="background:#e8ebf6;border:1.5px solid #3c50a0;border-radius:8px;padding:12px 14px;margin-bottom:18px;">
         <div style="display:flex;align-items:flex-start;gap:9px;">
-          <input type="checkbox" id="phiScreenAttest" onchange="phiScreenUpdate()" style="width:16px;height:16px;margin-top:2px;accent-color:#4B5EA6;flex-shrink:0;cursor:pointer;"/>
-          <label for="phiScreenAttest" style="font-size:12px;color:#2d2d4e;line-height:1.5;cursor:pointer;"><strong>I confirm</strong> that no Protected Health Information has been entered &mdash; no names, dates of birth, Social Security numbers, addresses, or other identifying information, other than the Client Number field, which is not sent to the AI.</label>
+          <input type="checkbox" id="phiScreenAttest" onchange="phiScreenUpdate()" style="width:16px;height:16px;margin-top:2px;accent-color:#3c50a0;flex-shrink:0;cursor:pointer;"/>
+          <label for="phiScreenAttest" style="font-size:12px;color:#1a2861;line-height:1.5;cursor:pointer;"><strong>I confirm</strong> that no Protected Health Information has been entered &mdash; no names, dates of birth, Social Security numbers, addresses, or other identifying information, other than the Client Number field, which is not sent to the AI.</label>
         </div>
       </div>
       <div style="display:flex;gap:10px;">
-        <button onclick="closePhiScreen()" style="flex:1;padding:11px;background:#f4f5f7;border:1.5px solid #dde0f0;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;color:#555;">&larr; Go Back</button>
-        <button id="phiScreenProceedBtn" disabled onclick="proceedFromPhiScreen()" style="flex:2;padding:11px;background:#4B5EA6;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:not-allowed;opacity:0.45;">Generate Note</button>
+        <button onclick="closePhiScreen()" style="flex:1;padding:11px;background:#f7f3ec;border:1.5px solid #e2dccf;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;color:#555;">&larr; Go Back</button>
+        <button id="phiScreenProceedBtn" disabled onclick="proceedFromPhiScreen()" style="flex:2;padding:11px;background:#3c50a0;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:not-allowed;opacity:0.45;">Generate Note</button>
       </div>
     </div>
   </div>
@@ -1253,11 +1272,11 @@ function showPhiScreen(warnings) {
     var hasContent = el && el.value && el.value.trim().length > 0;
     var isFlagged = flaggedIds.indexOf(f.id) > -1;
     var row = document.createElement('div');
-    row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:7px;background:' + (isFlagged ? '#FFF3CD' : (hasContent ? '#F0FAF2' : '#f4f5f7')) + ';';
+    row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:7px;background:' + (isFlagged ? '#FFF3CD' : (hasContent ? '#F0FAF2' : '#f7f3ec')) + ';';
     var icon = isFlagged ? '⚠️' : (hasContent ? '✅' : '—');
     var statusColor = isFlagged ? '#5a4200' : (hasContent ? '#1A5A2A' : '#aaa');
     var statusText = isFlagged ? 'Possible PHI' : (hasContent ? 'Clear' : 'Empty');
-    row.innerHTML = '<span style="font-size:13px;font-weight:600;color:#2d2d4e;">' + f.label + '</span>'
+    row.innerHTML = '<span style="font-size:13px;font-weight:600;color:#1a2861;">' + f.label + '</span>'
       + '<span style="font-size:12px;font-weight:700;color:' + statusColor + ';display:flex;align-items:center;gap:5px;">'
       + icon + ' ' + statusText + '</span>';
     resultsEl.appendChild(row);
@@ -1405,10 +1424,10 @@ function modalityPlainPhrase(value) {
 function handleModalityChange() {
   var phone = document.getElementById('modalityPhone');
   var video = document.getElementById('modalityVideo');
-  document.getElementById('modalityPhoneLabel').style.borderColor = (phone && phone.checked) ? '#4B5EA6' : '#dde0f0';
-  document.getElementById('modalityPhoneLabel').style.background = (phone && phone.checked) ? '#EEF1FB' : '#fafbff';
-  document.getElementById('modalityVideoLabel').style.borderColor = (video && video.checked) ? '#4B5EA6' : '#dde0f0';
-  document.getElementById('modalityVideoLabel').style.background = (video && video.checked) ? '#EEF1FB' : '#fafbff';
+  document.getElementById('modalityPhoneLabel').style.borderColor = (phone && phone.checked) ? '#3c50a0' : '#e2dccf';
+  document.getElementById('modalityPhoneLabel').style.background = (phone && phone.checked) ? '#e8ebf6' : '#fffdf9';
+  document.getElementById('modalityVideoLabel').style.borderColor = (video && video.checked) ? '#3c50a0' : '#e2dccf';
+  document.getElementById('modalityVideoLabel').style.background = (video && video.checked) ? '#e8ebf6' : '#fffdf9';
 }
 
 function handleSessionType() {
@@ -1420,10 +1439,10 @@ function handleSessionType() {
   telehealthFields.style.display = 'none';
   otherContactField.style.display = 'none';
   document.querySelectorAll('input[name="telehealthModality"]').forEach(function(r){ r.checked = false; });
-  document.getElementById('modalityPhoneLabel').style.borderColor = '#dde0f0';
-  document.getElementById('modalityPhoneLabel').style.background = '#fafbff';
-  document.getElementById('modalityVideoLabel').style.borderColor = '#dde0f0';
-  document.getElementById('modalityVideoLabel').style.background = '#fafbff';
+  document.getElementById('modalityPhoneLabel').style.borderColor = '#e2dccf';
+  document.getElementById('modalityPhoneLabel').style.background = '#fffdf9';
+  document.getElementById('modalityVideoLabel').style.borderColor = '#e2dccf';
+  document.getElementById('modalityVideoLabel').style.background = '#fffdf9';
   document.getElementById('locationDetailField').style.display = 'none';
   document.getElementById('clientLocationDetailField').style.display = 'none';
   if (type === 'In-Person') {
@@ -2932,5 +2951,6 @@ updateCharCounter('goalProgressDetail', 'goalProgressDetailCounter', 0);
 
 restoreProviderEmail();
 </script>
+<script src="https://thrive-hub.onrender.com/shared/thrive-feedback.js" data-hub="Thrive Tools" defer></script>
 </body>
 </html>

@@ -56,7 +56,7 @@
   the person's own real address rather than a service account.
 
   No PHI is collected/retained by design (see the banner + field list).
-  No login/passcode gate, matching your other data hubs. Single
+  No login needed until 1/1/27 (send-only; see case review submissions.sql). Single
   self-contained file, ready to drop into Thrive-Tools as
   case-review-hub.html (hyphenated, matching your other tool URLs).
   ============================================================================
@@ -468,7 +468,7 @@
   </div>
 
   <footer class="foot">
-    Thrive Peer Support Services — internal use. Leadership's view of this log lives in Program Hub.
+    Thrive Peer Recovery Services — internal use. Leadership's view of this log lives in Program Hub.
   </footer>
 
 </div>
@@ -481,23 +481,12 @@
 const SUPABASE_URL = "https://fussjixekyhwuromauff.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ1c3NqaXhla3lod3Vyb21hdWZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3MjMzNzYsImV4cCI6MjA5ODI5OTM3Nn0.3yfRu5LMDlIasvc0cu_GOcXAquji6ZYUkp3dgxk1j2M"; // same public anon key as Data & Staff Hub / your other hub files
 
-const APPDATA_KEY_REVIEWS = "case_reviews"; // shared log — same row Program Hub's log page reads
-const APPDATA_KEY_STAFF = "staff";          // Data & Staff Hub's real roster row — READ ONLY from here, never write it
+// 12/8/26: this page no longer touches appdata. It adds one row to case_review_submissions (send-only:
+// it can't read or change anything) and gets the name list from case_review_picklists().
+const SUBMIT_TABLE = "case_review_submissions";
 
-// MGR org chart, copied from Data & Staff Hub (const MGR near its top). Each
-// staff record's `mgr` field is a key into this table. Keep this block in
-// sync by hand if Data & Staff Hub's copy changes — see the file comment up top.
-const MGR = {
-  Brian:    { full: "Brian Smith",       prog: "Community",       email: "bsmith@thrivepeersupport.com" },
-  Cara:     { full: "Cara Steidley",     prog: "Community",       email: "csteidley@thrivepeersupport.com" },
-  John:     { full: "John Mohr",         prog: "Community",       email: "jmohr@thrivepeersupport.com" },
-  Luke:     { full: "Luke Lenz",         prog: "Community",       email: "llenz@thrivepeersupport.com" },
-  Rachel:   { full: "Rachel Fox",        prog: "Courts/Jail/ADC", email: "rfox@thrivepeersupport.com" },
-  Jessica:  { full: "Jessica Cueva",     prog: "CTP / ALS",       email: "jcueva@thrivepeersupport.com" },
-  Angelica: { full: "Angelica Sharrah",  prog: "Hospital",        email: "asharrah@thrivepeersupport.com" },
-  Debra:    { full: "Debra West",        prog: "BH Linkage",      email: "dwest@thrivepeersupport.com" },
-  David:    { full: "David Begly",       prog: "Crisis Center",   email: "dbegly@thrivepeersupport.com" }, // 10/29/26: was "dbegley@" (extra e); fixed to match his roster email in the shared staff list
-};
+// 12/8/26: no built-in manager list. Each name in the picker comes with its manager's name and
+// email from the shared Managers & Directors list (case_review_picklists in Supabase).
 
 // Email: no service to configure. buildReviewMailto() (below, near submit)
 // builds a mailto: link the same way Community Hub's renEmailUrl/
@@ -610,36 +599,21 @@ try {
 
 let STAFF = []; // real roster, read-only, loaded from Data & Staff Hub's shared 'staff' row
 
-/* ---------- CONFIG: generic key/value blob read/write — value is a
-   JSON-stringified string in Supabase, matching Data & Staff Hub's
-   convention (JSON.stringify on write, JSON.parse on read). ---------- */
-async function loadBlob(key) {
-  if (!sbClient) return null;
-  const { data, error } = await sbClient.from("appdata").select("value").eq("key", key).maybeSingle();
-  if (error) { console.warn("load error", key, error); return null; }
-  if (!data || data.value == null) return null;
-  try { return typeof data.value === "string" ? JSON.parse(data.value) : data.value; }
-  catch (e) { console.warn("parse error", key, e); return null; }
-}
-async function saveBlob(key, value) {
+/* ---------- send one review (insert only; nothing is read back) ---------- */
+async function sendReview(record) {
   if (!sbClient) return { ok: false, reason: "no-key" };
-  const { error } = await sbClient.from("appdata").upsert({ key, value: JSON.stringify(value) }, { onConflict: "key" });
-  if (error) { console.error("save error", key, error); return { ok: false, reason: error.message }; }
+  const { error } = await sbClient.from(SUBMIT_TABLE).insert({ review: record }); // no .select(): nothing is read back
+  if (error) { console.error("submit error", error); return { ok: false, reason: error.message }; }
   return { ok: true };
 }
 
-/* ---------- read the shared log ---------- */
-async function loadReviews() {
-  const v = await loadBlob(APPDATA_KEY_REVIEWS);
-  return Array.isArray(v) ? v : [];
-}
-/* ---------- write the shared log ---------- */
-async function saveReviews(reviews) { return saveBlob(APPDATA_KEY_REVIEWS, reviews); }
-
-/* ---------- read the real staff roster (read-only — never write this key) ---------- */
+/* ---------- name list: active staff, each with their manager's name and email ---------- */
 async function loadStaff() {
-  const v = await loadBlob(APPDATA_KEY_STAFF);
-  return Array.isArray(v) ? v : [];
+  if (!sbClient) return [];
+  const { data, error } = await sbClient.rpc("case_review_picklists");
+  if (error) { console.warn("name list error", error); return []; }
+  const list = (data && Array.isArray(data.staff)) ? data.staff : [];
+  return list.filter(p => p && p.name);
 }
 
 function uid() { return "r_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
@@ -725,9 +699,7 @@ function populateDivisionSelect() {
 }
 
 function activeStaffSorted() {
-  return [...STAFF]
-    .filter(s => s.status !== "Inactive")
-    .sort((a, b) => `${a.fn} ${a.ln}`.localeCompare(`${b.fn} ${b.ln}`));
+  return [...STAFF].sort((a, b) => a.name.localeCompare(b.name)); // the server sends active staff only
 }
 
 function populatePresenterSelect() {
@@ -743,7 +715,7 @@ function populatePresenterSelect() {
     return;
   }
   sel.innerHTML = `<option value="">Select your name…</option>` +
-    sorted.map((p, i) => `<option value="${i}">${escapeHtml(p.fn + " " + p.ln)}</option>`).join("") +
+    sorted.map((p, i) => `<option value="${i}">${escapeHtml(p.name)}</option>`).join("") +
     `<option value="${OTHER_VALUE}">— My name isn't listed —</option>`;
   sel.addEventListener("change", () => {
     const otherField = document.getElementById("i-presenter-other-field");
@@ -758,7 +730,7 @@ function populatePresenterSelect() {
     document.getElementById("i-presenter-other").required = false;
     const person = sorted[Number(sel.value)];
     if (!person) return;
-    const mgr = person.mgr && MGR[person.mgr];
+    const mgr = person.mgr_name ? { full: person.mgr_name, email: person.mgr_email } : null;
     const mgrField = document.getElementById("i-mgr-email");
     if (mgr) {
       mgrField.value = mgr.email || "";
@@ -775,7 +747,7 @@ function currentPresenterName() {
   if (sel.value === OTHER_VALUE) return document.getElementById("i-presenter-other").value.trim();
   const sorted = activeStaffSorted();
   const person = sorted[Number(sel.value)];
-  return person ? `${person.fn} ${person.ln}` : "";
+  return person ? person.name : "";
 }
 
 /* ---------- wizard navigation ---------- */
@@ -911,11 +883,8 @@ async function submitReview() {
     createdAt: new Date().toISOString(),
   };
 
-  // Reload the latest log right before writing, so two people submitting
-  // around the same time don't clobber each other's rows in this shared blob.
-  const latest = await loadReviews();
-  latest.push(record);
-  const result = await saveReviews(latest);
+  // 12/8/26: one new row per review, so two people sending at once can't overwrite each other.
+  const result = await sendReview(record);
 
   let statusMsg;
   if (result.ok) {
