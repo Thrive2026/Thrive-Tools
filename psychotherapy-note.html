@@ -110,6 +110,8 @@ input[type=email]{width:100%;border:1.5px solid #e2dccf;border-radius:8px;paddin
 input[type=email]:focus{outline:none;border-color:#3c50a0;background:#fff;}
 @media (max-width:640px){.header{padding:10px 16px;gap:12px}.header img{height:36px}.header-text h1{font-size:18px}}
 </style>
+<script src="https://thrive-hub.onrender.com/shared/note-core.js" defer></script>
+<!-- 12/9/26: shared note-tool parts (sign-in, one row per note, save). The tool still works if it fails to load. -->
 </head>
 <body>
 
@@ -757,6 +759,8 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const SUPABASE_TABLE = 'dap_note_analytics';
 
 async function logNoteAnalytics(payload) {
+  // 12/9/26: saves through the shared note module (one row per note, signed-in email, tool name).
+  if (window.ThriveNote) { var tn = await window.ThriveNote.save(payload); return !!tn.ok; }
   if (!SUPABASE_URL || SUPABASE_URL === 'YOUR_SUPABASE_PROJECT_URL') return false;
   try {
     var response = await fetch(SUPABASE_URL + '/rest/v1/' + SUPABASE_TABLE, {
@@ -1398,7 +1402,9 @@ function copyAll() {
 
 function resetForm() {
   if (!confirm('Start a new note? This will clear all current entries.')) return;
+  if (window.ThriveNote) ThriveNote.newNote(); // the next save is a new note
   document.querySelectorAll('input[type=text], textarea, input[type=date], input[type=number]').forEach(function(el){ el.value = ''; });
+  if (window.ThriveNote) ThriveNote.refresh(); // signed in: put the account email back
   document.querySelectorAll('select').forEach(function(el){ el.value = ''; });
   document.querySelectorAll('.chip.selected').forEach(function(el){ el.classList.remove('selected'); });
   document.querySelectorAll('#telehealthModalityChips .chip.selected').forEach(function(c){ c.classList.remove('selected'); });
@@ -1758,6 +1764,8 @@ updateCharCounter('providerResponse', 'providerResponseCounter', 30);
 updateCharCounter('tpReviewDetail', 'tpReviewDetailCounter', 20);
 updateCharCounter('planNextSteps', 'planNextStepsCounter', 25);
 
+// 12/9/26: shared sign-in bar. Optional until 1/1/2027, then required (see note-core.js).
+window.addEventListener('load', function(){ if (window.ThriveNote) ThriveNote.init({ tool: 'psychotherapy', emailInputId: 'providerEmail' }); });
 </script>
 <script src="https://thrive-hub.onrender.com/shared/thrive-feedback.js" data-hub="Thrive Tools" defer></script>
 </body>
